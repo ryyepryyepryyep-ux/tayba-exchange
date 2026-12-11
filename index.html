@@ -1,204 +1,121 @@
 <!DOCTYPE html>
-<html lang="en" translate="no">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-    <!-- Block Google Translate: it rewrites React-owned DOM text nodes, which
-         crashes reconciliation (removeChild on replaced nodes) → white screen.
-         Apps are generated in the builder's own language; a crash is strictly
-         worse than no in-place translation. -->
-    <meta name="google" content="notranslate" />
-    <title>My App</title>
-    <meta name="theme-color" content="#3B82F6" />
-    <meta name="apple-mobile-web-app-capable" content="yes" />
-    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-    <link rel="manifest" href="/manifest.json" />
-    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-    <style>
-      :root {
-        --sat: env(safe-area-inset-top, 0px);
-        --sab: env(safe-area-inset-bottom, 0px);
-        --sal: env(safe-area-inset-left, 0px);
-        --sar: env(safe-area-inset-right, 0px);
-      }
-      html {
-        min-height: calc(100% + var(--sat));
-        -webkit-tap-highlight-color: transparent;
-        -webkit-overflow-scrolling: touch;
-        touch-action: manipulation;
-      }
-      html, body { overscroll-behavior: none; margin: 0; }
-      body { min-height: 100dvh; overflow: hidden; background: rgb(var(--color-bg, 255 255 255)); -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
-      input, textarea, [contenteditable] { -webkit-user-select: text; user-select: text; }
-      /* Platform shell lives on #app-shell so AI-authored `#root { ... }` rules
-         can't override platform positioning. #app-shell > #root is (0,2,0) which
-         beats AI's (0,1,0) #root selectors via specificity. */
-      #app-shell { display: contents; }
-      #app-shell > #root { position: fixed; top: 0; left: 0; right: 0; bottom: 0; }
-      /* DELETED 2026-07-26 — do not re-add. Same rule, same reason as the
-         phone shell (see preview-template/index.html for the full note); it hit
-         responsive-era apps ~10x harder (9.6% vs 1.0%) because this era's
-         aside+content+nav sibling layout leaves the fixed bar's position among
-         the children arbitrary. docs/_deadtap-shell38-audit-2026-07-26.md */
-      /* RESPONSIVE-ERA SHELL (experiment / ship reference).
-         The phone-era shell clamped #app-shell to a centered 390px bezel at
-         >=480px. This variant removes that clamp entirely: #root fills the
-         viewport at every width and the app's own responsive layout (its
-         sm:/md:/lg: breakpoints) does the work. Safe-area vars stay (they
-         resolve to 0 on desktop, harmless). Nothing else changes. */
-    </style>
-  </head>
-  <body>
-    <div id="app-shell"><div id="root"></div></div>
-    <script>
-    // ── Error capture ──
-    // Runs BEFORE module scripts so it catches ESM linking errors
-    // (e.g. "does not provide an export named 'X'") that would otherwise
-    // kill the module graph before any in-module listeners are registered.
-    ;(function() {
-      var seen = new Set()
-      window.__whackaErrors = window.__whackaErrors || []
-      // Vite HMR transport noise (C8): the preview proxy never forwards the HMR
-      // websocket, so the injected vite client fails to connect on EVERY load
-      // and console.errors about it. Pure environment noise — never an app
-      // error. Mirror of PREVIEW_NOISE_RE in src/lib/preview/noise-filter.ts
-      // (the chat route filters server-side with the same list); keep the two
-      // literals identical — scripts/_test-preview-noise-filter.ts pins them.
-      // Anchored to the "[vite] " prefix so an app's own websocket errors are
-      // never swallowed.
-      var NOISE_RE = /^\[vite\] (?:failed to connect to websocket|server connection lost|direct websocket connection fallback)/i
-      function report(msg, source) {
-        if (!msg) return
-        // Drop non-actionable noise before it costs a round-trip or a seen-slot:
-        // the opaque cross-origin "Script error." (browser redacts all detail)
-        // and library INFO:/DEBUG:/LOG: console lines (e.g. TFLite XNNPACK, routed
-        // to console.error by Emscripten). Mirrors the server-side guard in
-        // app-health.ts so old + new apps stay consistent.
-        var _m = String(msg).trim()
-        if (/^script error\.?$/i.test(_m) || /^(INFO|DEBUG|LOG):/i.test(_m)) return
-        if (NOISE_RE.test(_m)) return
-        if (seen.has(msg)) return
-        seen.add(msg)
-        if (seen.size > 50) seen.clear()
-        try {
-          window.parent.postMessage({ type: 'preview-error', error: { message: msg, source: source } }, '*')
-        } catch(e) {}
-        // Buffer for the published-app server reporter (_client-report.js), which
-        // loads as a module afterwards and drains this; also forward live if it's
-        // already installed. Caught here even if it happened before module load.
-        try {
-          window.__whackaErrors.push({ message: msg, source: source })
-          if (window.__whackaErrors.length > 50) window.__whackaErrors.shift()
-        } catch(e) {}
-        try { if (window.__whackaReportToServer) window.__whackaReportToServer(msg, source) } catch(e) {}
-      }
-      window.__previewReport = report
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>USDT → USD - شركة طيبة</title>
+<style>
+:root{--green:#00c853;--bg:#070a07;--card:#111611;--border:#1e2e1e;--gold:#FFD700}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);display:flex;justify-content:center;font-family:system-ui;color:#fff}
+.app{width:100%;max-width:430px;min-height:100vh;background:#050705;padding-bottom:110px}
+.top{padding:16px;text-align:center;border-bottom:1px solid var(--border)}
+.top h1{margin:0;color:var(--gold);font-size:22px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:18px;padding:14px;margin:12px}
+.inp{width:100%;background:#0e1a0e;border:1.5px solid var(--border);border-radius:12px;padding:14px;color:#fff;margin-top:10px;outline:none;font-size:15px;font-weight:700}
+.btn{width:100%;padding:13px;border:0;border-radius:12px;font-weight:900;margin-top:10px}
+.btn-green{background:var(--green);color:#fff}.btn-gold{background:var(--gold);color:#000}
+.tabs{display:flex;background:#0e1a0e;border-radius:12px;padding:4px;gap:4px}
+.tab{flex:1;padding:10px;border:0;background:transparent;color:#777;border-radius:8px;font-weight:900}
+.tab.active{background:var(--green);color:#fff}
+.main-swap{border:2px solid var(--green);border-radius:22px;padding:18px;background:#111611}
+.arrow-box{display:flex;align-items:center;justify-content:space-between;background:#000;border:1px solid var(--border);border-radius:14px;padding:12px;margin:12px 0}
+.coin{width:60px;text-align:center}.coin-icon{width:50px;height:50px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:900;margin:0 auto;font-size:13px}
+.usdt-icon{background:#26A17B}.usd-icon{background:#0052FF}
+.arrow-big{font-size:32px;color:var(--gold);font-weight:900}
+.swap-btn{width:50px;height:50px;background:var(--gold);border-radius:50%;display:flex;align-items:center;justify-content:center;color:#000;font-size:24px;border:2px solid #222;margin:0 auto;cursor:pointer}
+.live-box{background:#001a00;border:1px solid var(--green);border-radius:10px;padding:10px;margin-top:10px;font-size:12px}
+.company{font-size:11px;color:var(--gold);font-weight:900;margin-top:8px;text-align:center}
+.addr{background:#000;border:1.5px dashed var(--green);border-radius:10px;padding:8px;color:#0f0;font-family:monospace;font-size:10px;word-break:break-all;text-align:center;flex:1}
+.badge{background:#002a00;color:#0f0;border:1px solid var(--green);padding:3px 8px;border-radius:20px;font-size:10px}
+.nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:430px;background:#0c150c;border-top:1px solid var(--border);display:flex;padding:3px;gap:1px;z-index:99}
+.navBtn{flex:1;padding:6px 1px;border:0;background:transparent;color:#777;border-radius:8px;font-weight:900;font-size:8px}
+.navBtn.active{background:var(--green)!important;color:#fff!important}
+.hide{display:none!important}.label{font-size:11px;color:#aaa;margin-top:8px;display:block}
+.toast{position:fixed;bottom:90px;left:50%;transform:translateX(-50%);background:var(--green);color:#fff;padding:8px 14px;border-radius:20px;z-index:999;font-size:12px}
+.deposit-card{background:#0e1a0e;border:1.5px solid var(--border);border-radius:12px;padding:10px;margin:8px 0;text-align:center}
+.qrBox{background:#fff;padding:8px;border-radius:14px;display:inline-block;margin:8px auto}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.box{background:#000;border:1px solid var(--border);border-radius:12px;padding:10px;text-align:center}
+.icon{width:36px;height:36px;border-radius:8px;display:flex;align-items:center;justify-content:center;margin:0 auto 6px;font-weight:900;color:#fff;font-size:12px}
+</style>
+</head>
+<body>
+<div class="app">
+<div id="authPage"><div class="top"><h1>USDT → USD</h1></div><div class="card"><div class="tabs"><button id="tL" class="tab active" onclick="showAuth('login')">دخول</button><button id="tR" class="tab" onclick="showAuth('reg')">تسجيل</button></div>
+<div id="loginBox"><label class="label">رقم سوري *</label><input id="l_phone" class="inp" placeholder="09xxxxxxxx"><label class="label">الايميل *</label><input id="l_email" class="inp"><label class="label">كلمة المرور *</label><input id="l_pass" class="inp" type="password"><button class="btn btn-green" onclick="doLogin()">دخول</button></div>
+<div id="regBox" class="hide"><label class="label">رقم سوري *</label><input id="r_phone" class="inp" placeholder="09xxxxxxxx"><label class="label">الايميل *</label><input id="r_email" class="inp"><label class="label">كلمة المرور *</label><input id="r_pass" class="inp" type="password"><label class="label">تأكيد *</label><input id="r_pass2" class="inp" type="password"><button class="btn btn-gold" onclick="doReg()">انشاء حساب</button></div></div></div>
 
-      window.addEventListener('error', function(e) {
-        report(e.message, e.filename ? e.filename + ':' + e.lineno + ':' + e.colno : undefined)
-      })
+<div id="mainPage" class="hide">
+<div id="pSwap" class="card"><div class="main-swap">
+<div style="display:flex;justify-content:space-between"><b>🔄 تبديل فوري</b><span class="badge">خصم 2% LIVE</span></div>
+<div class="arrow-box"><div class="coin"><div class="coin-icon usdt-icon">USDT</div><b id="fromLabel">USDT</b></div><div style="flex:1;text-align:center"><span id="bigArrow" class="arrow-big">➔</span><div style="font-size:10px;color:var(--gold);font-weight:900" id="pairText">USDT → USD</div></div><div class="coin"><div class="coin-icon usd-icon">USD</div><b id="toLabel">USD</b></div></div>
+<div style="text-align:center"><div class="swap-btn" onclick="flipSwap()">🔄</div><div class="company">بإدارة عماد أبوعزام شركة طيبة</div></div>
+<label class="label">المبلغ</label><input id="swapFrom" class="inp" type="number" value="100" oninput="calcLive()"><div class="live-box"><div style="display:flex;justify-content:space-between"><span>المبلغ:</span><b id="showAmt">100 USDT</b></div><div style="display:flex;justify-content:space-between;color:#ff4444"><span>خصم 2%:</span><b id="showFee">2.00</b></div><div style="display:flex;justify-content:space-between;color:var(--gold);font-weight:900;border-top:1px solid #333;padding-top:6px;margin-top:6px"><span>تستلم:</span><b id="showNet">98.00 USD</b></div></div>
+<select id="swapFromType" class="hide"><option value="usdt" selected>USDT</option><option value="usd">USD</option></select><select id="swapToType" class="hide"><option value="usd" selected>USD</option><option value="usdt">USDT</option></select><button class="btn btn-green" onclick="doSwap()">✅ تبديل الآن</button></div></div>
 
-      window.addEventListener('unhandledrejection', function(e) {
-        var reason = e.reason
-        report(reason && reason.message ? reason.message : String(reason), 'unhandledrejection')
-      })
+<div id="balanceCard" class="card hide"><b id="totalBal">USDT 0 | USD 0</b></div>
+<div id="pWallet" class="card hide"><b>💼 المحفظة</b><div class="grid2" style="margin-top:10px"><div class="box" style="border-color:#26A17B"><div class="icon" style="background:#26A17B">USDT</div><b id="wUsdt" style="color:#26A17B">0</b></div><div class="box" style="border-color:#0052FF"><div class="icon" style="background:#0052FF">USD</div><b id="wUsd" style="color:#0052FF">0</b></div></div><div style="text-align:center;margin-top:10px;background:#001a00;padding:8px;border-radius:8px">الاجمالي: <b id="totalUsd" style="color:var(--gold)">$0</b></div></div>
 
-      window.addEventListener('vite:error', function(e) {
-        var err = e.detail && e.detail.err
-        if (err) {
-          var msg = err.message || String(err)
-          var frame = (err.frame || err.loc) ? ((err.id || '') + ':' + ((err.loc && err.loc.line) || '')) : err.id
-          report(msg, frame || 'vite:error')
-        }
-      })
+<div id="pUsdt" class="card hide"><b>💰 إيداع</b>
+<div class="deposit-card">
+<b>USDT TRC20</b>
+<div class="qrBox"><img src="https://api.qrserver.com/v1/create-qr-code/?size=300x300&data=TCBHGSopMtRLzGWBehKB88oJEGWygZtjnt" width="200" height="200" style="border-radius:8px"></div>
+<div style="display:flex;gap:6px;align-items:center"><div class="addr" id="usdtAddr">TCBHGSopMtRLzGWBehKB88oJEGWygZtjnt</div><button onclick="copyQR('usdtAddr')" style="background:var(--green);color:#fff;border:0;border-radius:8px;padding:8px 10px">📋</button></div>
+<input id="usdtAmt" class="inp" type="number" placeholder="مبلغ USDT"><button class="btn btn-green" onclick="deposit('usdt')">تم الدفع</button>
+</div>
+<div class="deposit-card" style="border-color:var(--gold)">
+<b>شام كاش</b>
+<div class="qrBox" style="border:2px solid var(--gold)"><img src="https://api.qrserver.com/v1/create-qr-code/?size=300x300&data=2f6d8e984920816dab1d31141e18733b" width="200" height="200" style="border-radius:8px"></div>
+<div style="display:flex;gap:6px;align-items:center"><div class="addr" id="shamAddr" style="color:var(--gold);border-color:var(--gold)">2f6d8e984920816dab1d31141e18733b</div><button onclick="copyQR('shamAddr')" style="background:var(--gold);color:#000;border:0;border-radius:8px;padding:8px 10px">📋</button></div>
+<input id="shamAmt" class="inp" type="number" placeholder="مبلغ USD"><button class="btn btn-gold" onclick="deposit('sham')">تم الدفع شام كاش</button>
+</div>
+</div>
 
-      // Vite 5+ shows transform errors via a <vite-error-overlay> custom element
-      // in Shadow DOM — no console.error, no vite:error CustomEvent. Watch for
-      // it being mounted and pluck the message out.
-      function _reportOverlay(el) {
-        try {
-          var sr = el.shadowRoot
-          if (!sr) return
-          var msgEl = sr.querySelector('.message-body') || sr.querySelector('pre.message') || sr.querySelector('pre') || sr
-          var fileEl = sr.querySelector('.file-link') || sr.querySelector('.file')
-          var msg = (msgEl && msgEl.textContent || '').trim()
-          var file = fileEl && fileEl.textContent && fileEl.textContent.trim()
-          if (msg) report(msg.slice(0, 2000), file || 'vite:overlay')
-        } catch(e) {}
-      }
-      function _watchOverlay(el) {
-        // shadowRoot may not be attached yet; poll briefly.
-        var tries = 0
-        var tick = function() {
-          if (el.shadowRoot && el.shadowRoot.textContent && el.shadowRoot.textContent.length) _reportOverlay(el)
-          else if (tries++ < 20) setTimeout(tick, 50)
-        }
-        tick()
-      }
-      try {
-        new MutationObserver(function(muts) {
-          for (var i = 0; i < muts.length; i++) {
-            var added = muts[i].addedNodes
-            for (var j = 0; j < added.length; j++) {
-              var n = added[j]
-              if (n && n.nodeType === 1 && String(n.tagName).toLowerCase() === 'vite-error-overlay') _watchOverlay(n)
-            }
-          }
-        }).observe(document.documentElement, { childList: true, subtree: true })
-      } catch(e) {}
+<div id="pWithdraw" class="card hide"><b>💸 سحب</b><div class="tabs" style="margin-bottom:8px"><button id="wt1" class="tab active" onclick="showW('usdt')">USDT (2%)</button><button id="wt2" class="tab" onclick="showW('sham')">شام كاش (0%)</button></div><div id="wUsdtBox"><input id="wUsdtAmount" class="inp" type="number" placeholder="مبلغ USDT" oninput="calcW('usdt')"><input id="wUsdtAddr" class="inp" placeholder="Txxx"><div style="background:#1a0000;padding:8px;border-radius:8px;margin-top:8px;font-size:11px"><div>المبلغ: <b id="wUsdtShow">0</b></div><div style="color:#ff4444">خصم: <b id="wUsdtFee">0</b></div><div style="color:gold">الصافي: <b id="wUsdtNet">0</b></div></div><button class="btn btn-green" onclick="doWithdraw('usdt')">تأكيد</button></div><div id="wShamBox" class="hide"><input id="wShamAmount" class="inp" type="number" placeholder="مبلغ USD" oninput="calcW('sham')"><input id="wShamAddr" class="inp" placeholder="حساب شام كاش"><div style="background:#001a00;padding:8px;border-radius:8px;margin-top:8px;font-size:11px"><div>المبلغ: <b id="wShamShow">0</b></div><div>الصافي: <b id="wShamNet">0</b></div></div><button class="btn btn-gold" onclick="doWithdraw('sham')">تأكيد</button></div></div>
 
-      var _origError = console.error
-      console.error = function() {
-        var msg = ''
-        try {
-          var parts = []
-          for (var i = 0; i < arguments.length; i++) parts.push(String(arguments[i]))
-          msg = parts.join(' ')
-        } catch (e) { /* unstringifiable arg (null-proto object, revoked proxy) — pass through below */ }
-        // HMR transport noise: keep it out of the error console too (a red
-        // "failed" line is what users screenshot), but stay findable at the
-        // verbose level for anyone actually debugging the preview plumbing.
-        if (NOISE_RE.test(msg.trim())) {
-          try { console.debug.apply(console, arguments) } catch (e) {}
-          return
-        }
-        _origError.apply(console, arguments)
-        if (msg.indexOf('Warning:') === 0) return
-        // [vite]-prefixed lines: keep actual errors (Pre-transform, Internal
-        // server error, Failed to resolve import, …), drop info/HMR spam.
-        var isVite = /^\[vite\]/i.test(msg)
-        if (isVite && !/error|failed|invalid|cannot/i.test(msg)) return
-        if (!isVite && /^\[\w+\]/.test(msg)) return
-        report(msg, 'console.error')
-      }
-    })()
-    </script>
-    <script>
-    // ── Google sign-in return — consumed BEFORE any module evaluates ──
-    // /auth/app-callback lands here with #wk_code=<one-time>&wk_to=<page>
-    // (or ?wk_auth_error=1#wk_to=<page> when the sign-in failed). The app's
-    // own modules evaluate before main.jsx's handler, and some normalise the
-    // address at module scope (a hand-rolled route restore, a stray-hash
-    // sanitiser) — that used to erase the one-time code (visitor comes back
-    // signed OUT → asked to sign in again → loop) or the page. So the shell
-    // consumes the fragment first, where nothing can run before it: stash the
-    // pair on window.__wkOAuth and put the page back in the address bar.
-    // main.jsx exchanges the code from the stash. Shape rule = safeReturnPath
-    // in src/lib/_oauth-return.js (root-anchored "/?…" / "/#…", ≤512, no C0).
-    ;(function() {
-      try {
-        var h = location.hash || ''
-        if (!/(^#|&)wk_(code|to)=/.test(h)) return
-        var p = new URLSearchParams(h.slice(1))
-        var code = p.get('wk_code') || null
-        var to = p.get('wk_to')
-        var ok = typeof to === 'string' && to.length <= 512 && to.charAt(0) === '/'
-          && (to.charAt(1) === '?' || to.charAt(1) === '#') && !/[\u0000-\u001f\u007f]/.test(to)
-        window.__wkOAuth = { code: code, to: ok ? to : null }
-        history.replaceState(null, '', ok ? to : location.pathname + location.search)
-      } catch (e) { /* main.jsx falls back to reading the fragment itself */ }
-    })()
-    </script>
-    <script type="module" src="/src/main.jsx"></script>
-  </body>
+<div id="pTeam" class="card hide"><b>👥 دعم</b><div style="text-align:center"><a href="https://wa.me/905368506542"><button class="btn btn-green" style="background:#25D366">واتساب</button></a><a href="https://t.me/WealthManagementok"><button class="btn" style="background:#0088cc;color:#fff;margin-top:6px">تلكرام</button></a>
+<button onclick="doLogout()" style="width:100%;padding:13px;border:1px solid #ff4444;background:#1a0000;color:#ff4444;border-radius:12px;font-weight:900;margin-top:20px;cursor:pointer">🚪 تسجيل خروج</button>
+</div></div>
+
+<div id="pHistory" class="card hide"><div style="display:flex;justify-content:space-between"><b>📜 السجل</b><button onclick="clearHist()" style="background:#1a0000;border:1px solid red;color:red;border-radius:6px;padding:4px 8px;font-size:10px">🗑️ حذف</button></div><div id="historyList" style="margin-top:8px">لا يوجد</div></div>
+</div>
+
+<div id="nav" class="nav hide">
+<button class="navBtn active" onclick="navTo('main',this)">🏠<br>رئيسية</button>
+<button class="navBtn" onclick="navTo('wallet',this)">💼<br>محفظة</button>
+<button class="navBtn" onclick="navTo('usdt',this)">💰<br>ايداع</button>
+<button class="navBtn" onclick="navTo('withdraw',this)">💸<br>سحب</button>
+<button class="navBtn" onclick="navTo('team',this)">👥<br>دعم</button>
+<button class="navBtn" onclick="navTo('history',this)">📜<br>سجل</button>
+</div>
+</div>
+
+<script>
+let users=[];let cur=null;let historyArr=[];
+try{users=JSON.parse(localStorage.getItem('users2')||'[]')}catch(e){users=[]}
+if(users.length==0){users=[{phone:'0999999999',email:'admin@sy.com',pass:'admin',ref:'REFZUM51',bal:{usdt:120,usd:50}}];}
+try{cur=JSON.parse(localStorage.getItem('cur2')||'null')}catch(e){cur=null}
+try{historyArr=JSON.parse(localStorage.getItem('hist2')||'[]')}catch(e){historyArr=[]}
+function toast(m){let t=document.createElement('div');t.className='toast';t.innerText=m;document.body.appendChild(t);setTimeout(()=>t.remove(),2000)}
+function copyQR(id){let txt=document.getElementById(id).innerText.trim();let ta=document.createElement('textarea');ta.value=txt;ta.style.position='fixed';ta.style.left='-9999px';document.body.appendChild(ta);ta.select();try{document.execCommand('copy');toast('تم النسخ ✅')}catch(e){}ta.remove();if(navigator.clipboard){navigator.clipboard.writeText(txt).catch(()=>{})}}
+function showAuth(p){document.getElementById('loginBox').classList.toggle('hide',p!='login');document.getElementById('regBox').classList.toggle('hide',p!='reg');document.getElementById('tL').classList.toggle('active',p=='login');document.getElementById('tR').classList.toggle('active',p=='reg');}
+function validSy(ph){return /^09\d{8}$/.test(ph)}
+function doReg(){let ph=document.getElementById('r_phone').value.trim();let em=document.getElementById('r_email').value.trim();let p=document.getElementById('r_pass').value;let p2=document.getElementById('r_pass2').value;if(!ph||!em||!p||!p2){toast('املأ');return}if(!validSy(ph)){toast('رقم سوري');return}if(p!=p2){toast('تأكيد');return}let code='REF'+Math.random().toString(36).substr(2,5).toUpperCase();let u={phone:ph,email:em,pass:p,ref:code,bal:{usdt:0,usd:0}};users.push(u);localStorage.setItem('users2',JSON.stringify(users));localStorage.setItem('cur2',JSON.stringify(u));enter(u);}
+function doLogin(){let ph=document.getElementById('l_phone').value.trim();let em=document.getElementById('l_email').value.trim();let p=document.getElementById('l_pass').value.trim();let f=users.find(x=>x.phone==ph&&x.email==em&&x.pass==p);if(!f){toast('خطأ');return}localStorage.setItem('cur2',JSON.stringify(f));enter(f);}
+function enter(u){document.getElementById('authPage').classList.add('hide');document.getElementById('mainPage').classList.remove('hide');document.getElementById('nav').classList.remove('hide');cur=u;document.getElementById('totalBal').innerText='USDT '+u.bal.usdt+' | USD '+u.bal.usd;document.getElementById('wUsdt').innerText=u.bal.usdt;document.getElementById('wUsd').innerText=u.bal.usd;document.getElementById('totalUsd').innerText='$'+(u.bal.usdt+u.bal.usd).toFixed(2);renderHist();let ids=['balanceCard','pWallet','pSwap','pUsdt','pWithdraw','pTeam','pHistory'];for(let i=0;i<ids.length;i++){document.getElementById(ids[i]).classList.add('hide');}document.getElementById('pSwap').classList.remove('hide');calcLive();}
+function doLogout(){if(confirm('هل انت متأكد من تسجيل الخروج؟')){localStorage.removeItem('cur2');location.reload();}}
+function flipSwap(){let from=document.getElementById('swapFromType');let to=document.getElementById('swapToType');let tmp=from.value;from.value=to.value;to.value=tmp;document.getElementById('fromLabel').innerText=from.value.toUpperCase();document.getElementById('toLabel').innerText=to.value.toUpperCase();document.getElementById('bigArrow').innerText=from.value=='usdt'?'➔':'⬅';document.getElementById('pairText').innerText=from.value=='usdt'?'USDT → USD':'USD → USDT';calcLive();}
+function calcLive(){let amt=parseFloat(document.getElementById('swapFrom').value)||0;let from=document.getElementById('swapFromType').value;let to=document.getElementById('swapToType').value;if(amt<=0){document.getElementById('showAmt').innerText='0';document.getElementById('showFee').innerText='0';document.getElementById('showNet').innerText='0';return;}let fee=amt*0.02,net=amt*0.98;document.getElementById('showAmt').innerText=amt+' '+from.toUpperCase();document.getElementById('showFee').innerText=fee.toFixed(2);document.getElementById('showNet').innerText=net.toFixed(2)+' '+to.toUpperCase();}
+function doSwap(){let amt=parseFloat(document.getElementById('swapFrom').value)||0;if(amt<=0){toast('ادخل المبلغ');return}let from=document.getElementById('swapFromType').value;let to=document.getElementById('swapToType').value;if(from===to){toast('مختلفين');return}if(cur.bal[from]<amt){toast('رصيد غير كافي');return}let fee=amt*0.02,net=amt*0.98;cur.bal[from]-=amt;cur.bal[to]+=net;users=users.map(x=>x.phone==cur.phone?cur:x);localStorage.setItem('users2',JSON.stringify(users));localStorage.setItem('cur2',JSON.stringify(cur));historyArr.unshift({from:from.toUpperCase(),to:to.toUpperCase(),amt:amt,net:net.toFixed(2),fee:fee.toFixed(2)});localStorage.setItem('hist2',JSON.stringify(historyArr));enter(cur);toast('تم');}
+function deposit(type){let amt=type=='usdt'?parseFloat(document.getElementById('usdtAmt').value):parseFloat(document.getElementById('shamAmt').value);if(!amt){toast('ادخل المبلغ');return}historyArr.unshift({from:'ايداع',to:type,amt:amt,net:amt,fee:0});localStorage.setItem('hist2',JSON.stringify(historyArr));renderHist();toast('تم طلب ايداع');}
+function showW(t){document.getElementById('wUsdtBox').classList.toggle('hide',t!='usdt');document.getElementById('wShamBox').classList.toggle('hide',t!='sham');document.getElementById('wt1').classList.toggle('active',t=='usdt');document.getElementById('wt2').classList.toggle('active',t=='sham');}
+function calcW(t){if(t=='usdt'){let a=parseFloat(document.getElementById('wUsdtAmount').value)||0;let fee=a*0.02,net=a*0.98;document.getElementById('wUsdtShow').innerText=a;document.getElementById('wUsdtFee').innerText=fee.toFixed(2);document.getElementById('wUsdtNet').innerText=net.toFixed(2);}else{let a=parseFloat(document.getElementById('wShamAmount').value)||0;document.getElementById('wShamShow').innerText=a;document.getElementById('wShamNet').innerText=a;}}
+function doWithdraw(t){if(t=='usdt'){let a=parseFloat(document.getElementById('wUsdtAmount').value)||0;let addr=document.getElementById('wUsdtAddr').value.trim();if(a<=0||!addr){toast('اكمل البيانات');return}if(cur.bal.usdt<a){toast('رصيد غير كافي');return}let fee=a*0.02,net=a*0.98;cur.bal.usdt-=a;users=users.map(x=>x.phone==cur.phone?cur:x);localStorage.setItem('users2',JSON.stringify(users));localStorage.setItem('cur2',JSON.stringify(cur));historyArr.unshift({from:'سحب USDT',to:'TRC20',amt:a,net:net.toFixed(2),fee:fee.toFixed(2)});localStorage.setItem('hist2',JSON.stringify(historyArr));enter(cur);toast('سحب');}else{let a=parseFloat(document.getElementById('wShamAmount').value)||0;let addr=document.getElementById('wShamAddr').value.trim();if(a<=0||!addr){toast('اكمل البيانات');return}if(cur.bal.usd<a){toast('رصيد غير كافي');return}cur.bal.usd-=a;users=users.map(x=>x.phone==cur.phone?cur:x);localStorage.setItem('users2',JSON.stringify(users));localStorage.setItem('cur2',JSON.stringify(cur));historyArr.unshift({from:'سحب USD',to:'',amt:a,net:a,fee:0});localStorage.setItem('hist2',JSON.stringify(historyArr));enter(cur);toast('سحب');}}
+function clearHist(){if(confirm('حذف السجل؟')){historyArr=[];localStorage.setItem('hist2',JSON.stringify(historyArr));renderHist();toast('تم الحذف')}}
+function renderHist(){let el=document.getElementById('historyList');if(historyArr.length==0){el.innerHTML='لا يوجد';return}let h='';for(let i=0;i<historyArr.length;i++){let it=historyArr[i];h+='<div style="background:#0e1a0e;padding:6px;border-radius:6px;margin:4px 0;font-size:10px"><b>'+it.amt+' '+it.from+' -> '+it.net+' '+it.to+'</b></div>';}el.innerHTML=h;}
+function navTo(p,el){let ids=['balanceCard','pWallet','pSwap','pUsdt','pWithdraw','pTeam','pHistory'];for(let i=0;i<ids.length;i++){document.getElementById(ids[i]).classList.add('hide');}if(p=='main')document.getElementById('pSwap').classList.remove('hide');if(p=='wallet'){document.getElementById('balanceCard').classList.remove('hide');document.getElementById('pWallet').classList.remove('hide');}if(p=='usdt')document.getElementById('pUsdt').classList.remove('hide');if(p=='withdraw')document.getElementById('pWithdraw').classList.remove('hide');if(p=='team')document.getElementById('pTeam').classList.remove('hide');if(p=='history')document.getElementById('pHistory').classList.remove('hide');let btns=document.querySelectorAll('.navBtn');for(let i=0;i<btns.length;i++){btns[i].classList.remove('active');}el.classList.add('active');}
+if(cur){enter(cur);}calcLive();
+</script>
+</body>
 </html>
